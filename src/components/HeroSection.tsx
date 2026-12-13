@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { useRef, useState } from "react";
 import { Button } from "./ui/button";
@@ -80,14 +81,14 @@ export function HeroSection() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild>
-              <a href="#work">
+              <Link to="#work">
                 View my work <ArrowDownRight className="h-4 w-4" />
-              </a>
+              </Link>
             </Button>
             <Button asChild variant="outline">
-              <a href="#contact">
+              <Link to="#contact">
                 Let's work together <ArrowUpRight className="h-4 w-4" />
-              </a>
+              </Link>
             </Button>
           </div>
         </Reveal>
