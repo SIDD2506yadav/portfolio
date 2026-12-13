@@ -1,6 +1,7 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { navItems } from "@/data/navigation";
 
@@ -15,13 +16,13 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-line/70 bg-ink/75 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center gap-3">
-            <a
-              href={window.location.pathname === "/" ? "#top" : "/#top"}
+            <Link
+              to="/#top"
               className="font-display text-lg font-semibold tracking-[-0.06em] text-slate-50"
               onClick={closeMenu}
             >
               siddhartha<span className="text-cyan">.</span>
-            </a>
+            </Link>
             {isAvailable && (
               <span className="hidden items-center gap-1.5 sm:inline-flex">
                 <span className="relative flex h-2 w-2">
@@ -39,13 +40,13 @@ export function Header() {
             aria-label="Main navigation"
           >
             {navItems.map((item) => (
-              <a
+              <Link
                 key={item}
-                href={window.location.pathname === "/" ? `#${item.toLowerCase()}` : `/#${item.toLowerCase()}`}
+                to={`/#${item.toLowerCase()}`}
                 className="nav-link"
               >
                 {item}
-              </a>
+              </Link>
             ))}
           </nav>
           <a
@@ -108,9 +109,9 @@ export function Header() {
         </div>
         <div className="mt-7 grid gap-1">
           {navItems.map((item, index) => (
-            <a
+            <Link
               key={item}
-              href={`#${item.toLowerCase()}`}
+              to={`/#${item.toLowerCase()}`}
               onClick={closeMenu}
               tabIndex={isMenuOpen ? 0 : -1}
               className="group flex items-center justify-between rounded-sm border-b border-line/70 py-4 font-display text-2xl tracking-[-0.045em] text-slate-200 transition-colors hover:text-cyan"
@@ -119,7 +120,7 @@ export function Header() {
               <span className="font-mono text-[10px] text-mist transition-colors group-hover:text-cyan">
                 0{index + 1}
               </span>
-            </a>
+            </Link>
           ))}
         </div>
         <a
