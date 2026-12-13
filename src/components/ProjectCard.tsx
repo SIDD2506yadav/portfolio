@@ -1,5 +1,6 @@
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { Link } from "react-router-dom";
 import type { MouseEvent } from "react";
 import type { Project } from "@/data/projects";
 import { Reveal } from "./Reveal";
@@ -8,6 +9,8 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const reducedMotion = useReducedMotion();
   const Icon = project.icon;
   const Preview = project.preview;
+  const previewHref = project.previewHref ?? project.cta.href;
+  const previewExternal = project.previewExternal ?? (!project.previewHref && project.cta.external);
   const rawY = useMotionValue(0.5);
   const springY = useSpring(rawY, { stiffness: 200, damping: 22 });
   const imageTranslateY = useTransform(springY, [0, 1], ["-4px", "4px"]);
@@ -17,6 +20,19 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     const rect = event.currentTarget.getBoundingClientRect();
     rawY.set((event.clientY - rect.top) / rect.height);
   }
+
+  const previewContent = Preview ? <Preview /> : (
+    <motion.img
+      src={project.previewImage}
+      alt={project.previewAlt ?? `${project.title} preview`}
+      width={1280}
+      height={678}
+      loading="lazy"
+      decoding="async"
+      style={reducedMotion ? undefined : { y: imageTranslateY }}
+      className="aspect-[16/8.5] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+    />
+  );
 
   return (
     <Reveal delay={index * 0.08}>
@@ -34,26 +50,25 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         </div>
 
         {(Preview || project.previewImage) && (
-          <a
-            href={project.previewHref ?? project.cta.href}
-            target={project.previewHref ? undefined : project.cta.external ? "_blank" : undefined}
-            rel={project.previewHref ? undefined : project.cta.external ? "noreferrer" : undefined}
-            aria-label={`Open ${project.title}`}
-            className="relative mt-5 block overflow-hidden border border-line focus-visible:outline-none"
-          >
-            {Preview ? <Preview /> : (
-              <motion.img
-                src={project.previewImage}
-                alt={project.previewAlt ?? `${project.title} preview`}
-                width={1280}
-                height={678}
-                loading="lazy"
-                decoding="async"
-                style={reducedMotion ? undefined : { y: imageTranslateY }}
-                className="aspect-[16/8.5] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-            )}
-          </a>
+          previewExternal ? (
+            <a
+              href={previewHref}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${project.title}`}
+              className="relative mt-5 block overflow-hidden border border-line focus-visible:outline-none"
+            >
+              {previewContent}
+            </a>
+          ) : (
+            <Link
+              to={previewHref}
+              aria-label={`Open ${project.title}`}
+              className="relative mt-5 block overflow-hidden border border-line focus-visible:outline-none"
+            >
+              {previewContent}
+            </Link>
+          )
         )}
 
         <div className="relative mt-auto">
@@ -68,15 +83,25 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         </div>
 
         <div className="relative mt-6 border-t border-line pt-4">
-          <a
-            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-cyan transition-colors hover:text-white"
-            href={project.cta.href}
-            target={project.cta.external ? "_blank" : undefined}
-            rel={project.cta.external ? "noreferrer" : undefined}
-          >
-            {project.cta.label}
-            {project.cta.external ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowRight className="h-3.5 w-3.5" />}
-          </a>
+          {project.cta.external ? (
+            <a
+              className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-cyan transition-colors hover:text-white"
+              href={project.cta.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {project.cta.label}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          ) : (
+            <Link
+              className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-cyan transition-colors hover:text-white"
+              to={project.cta.href}
+            >
+              {project.cta.label}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
         </div>
       </motion.article>
     </Reveal>
