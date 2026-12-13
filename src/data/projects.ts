@@ -13,6 +13,7 @@ export type Project = {
   previewImage?: string;
   previewAlt?: string;
   previewHref?: string;
+  previewExternal?: boolean;
   cta: {
     label: string;
     href: string;
@@ -32,6 +33,7 @@ export const projects: Project[] = [
     previewImage: "/koflip-preview.png",
     previewAlt: "Koflip real-estate platform preview",
     previewHref: "https://koflip.com/",
+    previewExternal: true,
     cta: {
       label: "Visit live site",
       href: "https://koflip.com/",
