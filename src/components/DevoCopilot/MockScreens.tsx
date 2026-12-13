@@ -1,9 +1,9 @@
 import { useState } from "react";
+import type { ReactNode } from "react";
 import {
-  Activity, AlertCircle, ArrowDown, ArrowRight, Bot, Check, ChevronDown,
-  CircleHelp, Clock3, Code2, Database, GitBranch, Globe2, Layers3,
-  MessageSquare, MoreHorizontal, Play, Plus, Search, Send, ShieldCheck,
-  Sparkles, Workflow, Wrench, X,
+  Activity, AlertCircle, ArrowRight, Bot, Check, Code2, Database, Globe2,
+  Layers3, MessageSquare, MoreHorizontal, Plus, Search, Send, ShieldCheck,
+  Sparkles, Wrench, X,
 } from "lucide-react";
 
 const nodes = [
@@ -30,7 +30,7 @@ function WorkflowCanvas() {
   </div>;
 }
 
-function ChatFrame({children,expanded=false}:{children:React.ReactNode;expanded?:boolean}) {
+function ChatFrame({children,expanded=false}:{children:ReactNode;expanded?:boolean}) {
   return <div className={`flex min-h-[310px] flex-col bg-white ${expanded?"h-full":"h-full"}`}><div className="flex items-center justify-between border-b border-slate-200 px-4 py-3"><div className="flex items-center gap-2"><div className="flex h-7 w-7 items-center justify-center rounded-md bg-indigo-600 text-white"><Bot size={15}/></div><div><p className="text-xs font-semibold text-slate-800">Playbook Copilot</p><p className="text-[9px] text-slate-400">AI assistant · Connected</p></div></div><div className="flex items-center gap-2 text-slate-400"><Sparkles size={13}/><MoreHorizontal size={15}/></div></div><div className="flex-1 space-y-3 p-4">{children}</div><div className="border-t border-slate-100 p-3"><div className="flex items-center gap-2 rounded-md border border-slate-200 px-3 py-2"><span className="flex-1 text-[10px] text-slate-400">Ask about this playbook…</span><Send size={13} className="text-indigo-500"/></div><p className="mt-2 text-center text-[8px] text-slate-400">AI can make mistakes. Review changes before applying.</p></div></div>;
 }
 function UserBubble({children}:{children:React.ReactNode}) { return <div className="ml-auto max-w-[88%] rounded-lg rounded-tr-sm bg-indigo-600 px-3 py-2 text-[10px] leading-4 text-white">{children}</div>; }
