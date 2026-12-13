@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 import { navItems } from "@/data/navigation";
 
 export function Footer() {
@@ -7,13 +8,13 @@ export function Footer() {
       <div className="mx-auto max-w-6xl space-y-5">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item}
-              href={`#${item.toLowerCase()}`}
+              to={`/#${item.toLowerCase()}`}
               className="font-mono text-[10px] uppercase tracking-[0.13em] text-mist transition-colors hover:text-cyan"
             >
               {item}
-            </a>
+            </Link>
           ))}
           <span className="hidden text-line sm:block">|</span>
           <a
