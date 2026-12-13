@@ -30,7 +30,7 @@ export function ContactSection() {
               </a>
             </Button>
             <Button asChild variant="outline">
-              <a href="/Resume.pdf" download="Resume.pdf">
+              <a href="/Resume_Siddhartha.pdf" download="Resume_Siddhartha.pdf">
                 Download Resume <Download className="h-4 w-4" />
               </a>
             </Button>

@@ -135,7 +135,7 @@ The AI assistant is backed by a Vercel serverless function at `/api/chat`.
 │       ├── ai-chat.png
 │       └── mobile.png
 ├── public/
-│   ├── Resume.pdf                 # Downloadable resume
+│   ├── Resume_Siddhartha.pdf                # Downloadable resume
 │   ├── favicon.svg                # Site favicon
 │   └── koflip-preview.png         # Project preview
 ├── src/

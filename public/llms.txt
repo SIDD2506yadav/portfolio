@@ -13,7 +13,7 @@
 
 ## Resources
 
-- [Resume (PDF)](https://siddhartha-portfolio-dev.vercel.app/Resume.pdf): Downloadable resume.
+- [Resume (PDF)](https://siddhartha-portfolio-dev.vercel.app/Resume_Siddhartha.pdf): Downloadable resume.
 - [GitHub](https://github.com/SIDD2506yadav): Source code and other projects.
 - [LinkedIn](https://www.linkedin.com/in/sidyadav2506/): Professional profile.
 
