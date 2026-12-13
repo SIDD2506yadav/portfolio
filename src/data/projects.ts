@@ -1,4 +1,6 @@
+import type { ComponentType } from "react";
 import { Bot, Workflow, type LucideIcon } from "lucide-react";
+import { DevoCopilotCardPreview } from "@/components/DevoCopilot/DevoCopilotCardPreview";
 
 export type Project = {
   number: string;
@@ -7,9 +9,15 @@ export type Project = {
   description: string;
   stack: string[];
   icon: LucideIcon;
-  url?: string;
-  image?: string;
-  caseStudyPath?: string;
+  preview?: ComponentType;
+  previewImage?: string;
+  previewAlt?: string;
+  previewHref?: string;
+  cta: {
+    label: string;
+    href: string;
+    external?: boolean;
+  };
 };
 
 export const projects: Project[] = [
@@ -21,8 +29,14 @@ export const projects: Project[] = [
       "A Miami real-estate platform connecting homeowners and investors, with interactive deal tools, portfolio views, and a ChatGPT-powered AI assistant.",
     stack: ["React", "shadcn/ui", "Node.js", "OpenAI APIs"],
     icon: Bot,
-    url: "https://koflip.com/",
-    image: "/koflip-preview.png",
+    previewImage: "/koflip-preview.png",
+    previewAlt: "Koflip real-estate platform preview",
+    previewHref: "https://koflip.com/",
+    cta: {
+      label: "Visit live site",
+      href: "https://koflip.com/",
+      external: true,
+    },
   },
   {
     number: "02",
@@ -32,6 +46,11 @@ export const projects: Project[] = [
       "An end-to-end copilot for analysing, configuring and extending SOAR playbooks through natural-language tool orchestration.",
     stack: ["React", "TypeScript", "Scala", "Ollama", "SSE"],
     icon: Workflow,
-    caseStudyPath: "/work/devo-ai-copilot",
+    preview: DevoCopilotCardPreview,
+    previewHref: "/work/devo-ai-copilot",
+    cta: {
+      label: "View case study",
+      href: "/work/devo-ai-copilot",
+    },
   },
 ];
