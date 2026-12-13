@@ -51,14 +51,14 @@ export function ExperienceSection() {
                 viewport={{ once: true, amount: 0.3 }}
                 className="space-y-3"
               >
-                {job.highlights.map((highlight) => (
+                {job.highlights.map((highlight, index) => (
                   <motion.li
-                    key={highlight}
+                    key={job.company + index}
                     variants={reducedMotion ? undefined : itemVariants}
                     className="flex gap-3 text-sm leading-6 text-mist"
                   >
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
-                    {highlight}
+                    <span>{highlight}</span>
                   </motion.li>
                 ))}
               </motion.ul>
