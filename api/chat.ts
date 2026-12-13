@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import OpenAI from "openai";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const openai = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: "https://api.groq.com/openai/v1", });
 
 const SIDDHARTHA_CONTEXT = `
 NAME: Siddhartha
@@ -151,7 +151,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "openai/gpt-oss-20b",
       temperature: 0.4,
       max_tokens: 150,
       messages: [
@@ -191,6 +191,7 @@ ${SIDDHARTHA_CONTEXT}`,
 
     return res.status(200).json({ reply });
   } catch (error: unknown) {
+    console.log(error)
     console.error("OpenAI API Error:", error);
     const status =
       typeof error === "object" && error !== null && "status" in error
