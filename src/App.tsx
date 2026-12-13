@@ -1,4 +1,5 @@
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { CursorGlow } from "@/components/CursorGlow";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -19,7 +20,7 @@ function NotFound() {
   );
 }
 
-function AppContent() {
+function ScrollToHash() {\n  const { pathname, hash } = useLocation();\n\n  useEffect(() => {\n    if (!hash) {\n      window.scrollTo({ top: 0, behavior: "auto" });\n      return;\n    }\n\n    const targetId = decodeURIComponent(hash.slice(1));\n    requestAnimationFrame(() => {\n      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });\n    });\n  }, [pathname, hash]);\n\n  return null;\n}\n\nfunction AppContent() {
   const { scrollYProgress } = useScroll();
   const gridOpacity = useTransform(scrollYProgress, [0, 0.3], [0.5, 0]);
 
