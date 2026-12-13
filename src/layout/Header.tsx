@@ -16,7 +16,7 @@ export function Header() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center gap-3">
             <a
-              href="#top"
+              href={window.location.pathname === "/" ? "#top" : "/#top"}
               className="font-display text-lg font-semibold tracking-[-0.06em] text-slate-50"
               onClick={closeMenu}
             >
@@ -41,7 +41,7 @@ export function Header() {
             {navItems.map((item) => (
               <a
                 key={item}
-                href={`#${item.toLowerCase()}`}
+                href={window.location.pathname === "/" ? `#${item.toLowerCase()}` : `/#${item.toLowerCase()}`}
                 className="nav-link"
               >
                 {item}
