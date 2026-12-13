@@ -1,4 +1,4 @@
-import { Bot, type LucideIcon } from "lucide-react";
+import { Bot, Workflow, type LucideIcon } from "lucide-react";
 
 export type Project = {
   number: string;
@@ -9,6 +9,7 @@ export type Project = {
   icon: LucideIcon;
   url?: string;
   image?: string;
+  caseStudyPath?: string;
 };
 
 export const projects: Project[] = [
@@ -22,5 +23,15 @@ export const projects: Project[] = [
     icon: Bot,
     url: "https://koflip.com/",
     image: "/koflip-preview.png",
+  },
+  {
+    number: "02",
+    title: "Devo SOAR AI Copilot",
+    type: "Agentic AI · Security automation",
+    description:
+      "An end-to-end copilot for analysing, configuring and extending SOAR playbooks through natural-language tool orchestration.",
+    stack: ["React", "TypeScript", "Scala", "Ollama", "SSE"],
+    icon: Workflow,
+    caseStudyPath: "/work/devo-ai-copilot",
   },
 ];
