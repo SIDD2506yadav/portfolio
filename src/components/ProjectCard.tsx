@@ -93,7 +93,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           {card}
         </motion.a>
       ) : (
-        <motion(Link)
+        <MotionLink
           to={project.cta.href}
           aria-label={`${project.title}: ${project.cta.label}`}
           className="block rounded-none focus-visible:outline-none"
