@@ -14,7 +14,7 @@ export function WorkSection() {
           copy="A selection of product work, with deeper case studies on the way."
         />
       </Reveal>
-      <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid w-full max-w-3xl grid-cols-1 gap-4 lg:grid-cols-2">
         {projects.map((project, index) => (
           <ProjectCard key={project.number} project={project} index={index} />
         ))}
