@@ -5,6 +5,8 @@ import type { MouseEvent } from "react";
 import type { Project } from "@/data/projects";
 import { Reveal } from "./Reveal";
 
+const MotionLink = motion(Link);
+
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const reducedMotion = useReducedMotion();
   const Icon = project.icon;
@@ -97,7 +99,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           className="block rounded-none focus-visible:outline-none"
         >
           {card}
-        </motion(Link>
+        </MotionLink>
       )}
     </Reveal>
   );
