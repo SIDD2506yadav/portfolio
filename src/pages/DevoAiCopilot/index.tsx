@@ -21,6 +21,27 @@ function Architecture() {
  return <div className="border border-line bg-[#0d1118] p-5 sm:p-7"><div className="mb-5 flex items-center justify-between"><Eyebrow>Request / response flow</Eyebrow><span className="font-mono text-[9px] text-mist">Conceptual architecture</span></div><div className="grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center"><div className="border border-cyan/30 bg-cyan/5 p-4 text-center"><MessageSquare className="mx-auto text-cyan" size={20}/><p className="mt-2 text-xs font-semibold text-slate-100">React copilot</p><p className="mt-1 text-[10px] text-mist">Chat · Forms · Approval UI</p></div><div className="flex justify-center text-cyan"><ArrowRight className="rotate-90 md:rotate-0" size={17}/></div><div className="border border-line bg-panel p-4 text-center"><Code2 className="mx-auto text-cyan" size={20}/><p className="mt-2 text-xs font-semibold text-slate-100">Scala backend</p><p className="mt-1 text-[10px] text-mist">Tool orchestration · SSE</p></div><div className="flex justify-center text-cyan"><ArrowRight className="rotate-90 md:rotate-0" size={17}/></div><div className="border border-line bg-panel p-4 text-center"><Cpu className="mx-auto text-cyan" size={20}/><p className="mt-2 text-xs font-semibold text-slate-100">Ollama model service</p><p className="mt-1 text-[10px] text-mist">Self-hosted LLM inference</p></div></div><div className="my-4 flex justify-center"><div className="h-6 border-l border-dashed border-slate-600"/></div><div className="grid gap-3 sm:grid-cols-2"><div className="border border-line bg-panel/70 p-4"><GitBranch size={17} className="text-cyan"/><p className="mt-2 text-xs font-semibold text-slate-100">SOAR tool layer</p><p className="mt-1 text-[10px] leading-5 text-mist">Playbook graph, node details, schemas, outputs, catalog search, add and edit operations.</p></div><div className="border border-line bg-panel/70 p-4"><Layers3 size={17} className="text-cyan"/><p className="mt-2 text-xs font-semibold text-slate-100">Tenant data</p><p className="mt-1 text-[10px] leading-5 text-mist">Conversation data persisted in each tenant's PostgreSQL schema.</p></div></div><p className="mt-4 text-[9px] leading-4 text-slate-500">The copilot backend was deployed in a separate Kubernetes namespace. The model service ran in a separate tenant and was reached through an internal URL.</p></div>;
 }
 
+
+function RequestWalkthrough() {
+ const steps = [
+  { n: "01", title: "Ask in context", detail: "The analyst sends a request from the playbook editor. The conversation is tied to the active playbook." },
+  { n: "02", title: "Gather what matters", detail: "The backend gives the model relevant context and makes playbook tools available, including graph, node and schema lookups." },
+  { n: "03", title: "Call platform tools", detail: "The model requests the operations it needs. The backend executes them and returns results to the model, which can request further calls." },
+  { n: "04", title: "Prepare a proposal", detail: "For an edit, the copilot prepares proposed form values and presents the change for the analyst to review." },
+  { n: "05", title: "Apply with approval", detail: "The analyst approves or rejects the proposal. Approved values are applied through the backend using the analyst's session." },
+ ];
+ return <section className="border-y border-line py-14">
+  <div className="mb-8 max-w-2xl"><Eyebrow>One request, end to end</Eyebrow><h2 className="mt-3 font-display text-2xl tracking-[-.04em] text-slate-50 sm:text-3xl">From a question to a reviewed change.</h2><p className="mt-3 text-sm leading-6 text-mist">The same tool-calling loop supports read-only analysis and actions. When a request changes a playbook, approval remains a separate step.</p></div>
+  <ol className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+   {steps.map((step,i)=><li key={step.n} className="bg-panel/70 p-4 sm:p-5">
+    <span className="font-mono text-[10px] text-cyan">{step.n}</span>
+    <h3 className="mt-5 text-sm font-semibold text-slate-100">{step.title}</h3>
+    <p className="mt-2 text-xs leading-5 text-mist">{step.detail}</p>
+   </li>)}
+  </ol>
+ </section>;
+}
+
 export default function DevoAiCopilotPage() {
  return <div className="relative min-h-screen overflow-hidden bg-ink text-slate-100">
   <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,.12),transparent_65%)]"/>
@@ -38,6 +59,8 @@ export default function DevoAiCopilotPage() {
    <section className="border-t border-line py-16"><SectionHeading n="02" title="A copilot inside the workflow editor" copy="The assistant lived beside the playbook canvas, so analysts could ask questions and work with the current playbook without switching to a separate chat product."/></section>
    <section className="pb-16"><AnalysisMock/><p className="mt-3 text-right font-mono text-[9px] text-slate-500">RECREATED UI · SYNTHETIC PLAYBOOK AND OUTPUTS</p></section>
    <section className="grid gap-4 pb-16 md:grid-cols-2"><Feature icon={Search} title="Context-aware analysis">The model could request the playbook's nodes, graph edges, node details and available output schemas. Node titles and descriptions helped explain each node's purpose.</Feature><Feature icon={Database} title="Execution-dependent data">Output schemas were not assumed to exist in advance. The relevant node needed to have run before its output schema or data could be retrieved.</Feature></section>
+
+   <RequestWalkthrough/>
 
    <section className="border-t border-line py-16"><SectionHeading n="03" title="Agentic tool orchestration" copy="Rather than hard-coding a fixed sequence, I exposed platform operations as tools with descriptions and JSON input schemas. The model selected tools based on the user's request and the results it received."/></section>
    <Architecture/>
