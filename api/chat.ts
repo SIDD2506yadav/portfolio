@@ -157,7 +157,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const completion = await openai.chat.completions.create({
       model: "openai/gpt-oss-20b",
       temperature: 0.4,
-      max_tokens: 150,
+      max_tokens: 1600,
       messages: [
         {
           role: "system",
@@ -166,7 +166,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 STRICT RESPONSE RULES:
 - Base every factual answer ONLY on the portfolio context below. Do not infer or invent details.
 - Reply in clear Markdown.
-- Keep responses concise: 2–3 sentences maximum by default. Use a short bullet list when listing multiple skills, roles, projects, or links.
+- Keep simple answers concise (2–3 sentences by default), but let the question determine the depth. If asked for full experience, career history, or a detailed project explanation, provide a complete, well-structured answer with relevant roles, dates, responsibilities, and bullets; do not force it into 2–3 sentences.
 - Use Markdown links for URLs when useful.
 - Do not invent skills, experience, dates, project details, responsibilities, metrics, availability, rates, or contact details.
 - If requested information is not present, say you don't have that information and direct the visitor to [siddhartha.yadav.1042@gmail.com](mailto:siddhartha.yadav.1042@gmail.com).
@@ -184,7 +184,16 @@ ${SIDDHARTHA_CONTEXT}`,
       ],
     });
 
-    const reply = completion.choices[0]?.message?.content?.trim();
+    const choice = completion.choices[0];
+    if (choice?.finish_reason === "length") {
+      console.error("Chat completion reached the output-token limit.");
+      return res.status(502).json({
+        error:
+          "The assistant's response exceeded the available response length. Please try asking for a specific role or part of the experience.",
+      });
+    }
+
+    const reply = choice?.message?.content?.trim();
     if (!reply) {
       return res
         .status(503)
