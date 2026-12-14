@@ -1,6 +1,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { storySections } from "@/data/story";
+
+const MotionLink = motion(Link);
 
 /** #19 — Section-aware scroll dot navigator */
 export function ScrollProgress() {
@@ -47,9 +50,9 @@ export function ScrollProgress() {
       {dots.map((section) => {
         const isActive = activeSection === section;
         return (
-          <a
+          <MotionLink
             key={section}
-            href={`#${section}`}
+            to={`#${section}`}
             aria-label={`Go to ${section} section`}
             /* #30 — p-2 grows the tap target to 24x24px (was an 8x8px dot, failed Lighthouse target-size) */
             className="group flex items-center justify-center p-2"
@@ -64,7 +67,7 @@ export function ScrollProgress() {
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="block h-2 w-2 rounded-full"
             />
-          </a>
+          </MotionLink>
         );
       })}
     </nav>
