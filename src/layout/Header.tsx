@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { navItems } from "@/data/navigation";
 
+const MotionLink = motion(Link);
+
 const isAvailable = import.meta.env.VITE_AVAILABLE === "true";
 
 export function Header() {
@@ -16,13 +18,13 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-line/70 bg-ink/75 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center gap-3">
-            <Link
+            <MotionLink
               to="/#top"
               className="font-display text-lg font-semibold tracking-[-0.06em] text-slate-50"
               onClick={closeMenu}
             >
               siddhartha<span className="text-cyan">.</span>
-            </Link>
+            </MotionLink>
             {isAvailable && (
               <span className="hidden items-center gap-1.5 sm:inline-flex">
                 <span className="relative flex h-2 w-2">
@@ -40,13 +42,13 @@ export function Header() {
             aria-label="Main navigation"
           >
             {navItems.map((item) => (
-              <Link
+              <MotionLink
                 key={item}
                 to={`/#${item.toLowerCase()}`}
                 className="nav-link"
               >
                 {item}
-              </Link>
+              </MotionLink>
             ))}
           </nav>
           <a
@@ -109,7 +111,7 @@ export function Header() {
         </div>
         <div className="mt-7 grid gap-1">
           {navItems.map((item, index) => (
-            <Link
+            <MotionLink
               key={item}
               to={`/#${item.toLowerCase()}`}
               onClick={closeMenu}
@@ -120,7 +122,7 @@ export function Header() {
               <span className="font-mono text-[10px] text-mist transition-colors group-hover:text-cyan">
                 0{index + 1}
               </span>
-            </Link>
+            </MotionLink>
           ))}
         </div>
         <a

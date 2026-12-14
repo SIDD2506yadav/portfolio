@@ -9,6 +9,8 @@ import Home from "@/pages/Home";
 import DevoAiCopilotPage from "@/pages/DevoAiCopilot";
 import { AppShell } from "@/layout/AppShell";
 
+const MotionLink = motion(Link);
+
 function NotFound() {
   return (
     <section className="mx-auto flex min-h-[65vh] max-w-6xl flex-col items-start justify-center px-5 py-20 sm:px-8">
@@ -21,12 +23,12 @@ function NotFound() {
       <p className="mt-4 max-w-md text-sm leading-6 text-mist">
         The page may have moved, or the address may be incorrect.
       </p>
-      <Link
+      <MotionLink
         to="/"
         className="mt-8 inline-flex items-center border border-cyan/50 px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-cyan transition-colors hover:bg-cyan hover:text-ink"
       >
         Back to home
-      </Link>
+      </MotionLink>
     </section>
   );
 }

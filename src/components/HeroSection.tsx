@@ -6,6 +6,8 @@ import { Button } from "./ui/button";
 import { buildOptions } from "@/data/buildOptions";
 import { Reveal } from "./Reveal";
 
+const MotionLink = motion(Link);
+
 const headlineVariants = {
   hidden: {},
   visible: {
@@ -81,14 +83,14 @@ export function HeroSection() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild>
-              <Link to="#work">
+              <MotionLink to="#work">
                 View my work <ArrowDownRight className="h-4 w-4" />
-              </Link>
+              </MotionLink>
             </Button>
             <Button asChild variant="outline">
-              <Link to="#contact">
+              <MotionLink to="#contact">
                 Let's work together <ArrowUpRight className="h-4 w-4" />
-              </Link>
+              </MotionLink>
             </Button>
           </div>
         </Reveal>
