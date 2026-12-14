@@ -18,7 +18,48 @@ function Feature({ icon:Icon, title, children }: { icon: typeof Bot; title:strin
  return <div className="border border-line bg-panel/60 p-5"><Icon size={18} className="text-cyan"/><h3 className="mt-4 text-sm font-semibold text-slate-100">{title}</h3><p className="mt-2 text-sm leading-6 text-mist">{children}</p></div>;
 }
 function Architecture() {
- return <div className="border border-line bg-[#0d1118] p-5 sm:p-7"><div className="mb-5 flex items-center justify-between"><Eyebrow>Request / response flow</Eyebrow><span className="font-mono text-[9px] text-mist">Conceptual architecture</span></div><div className="grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center"><div className="border border-cyan/30 bg-cyan/5 p-4 text-center"><MessageSquare className="mx-auto text-cyan" size={20}/><p className="mt-2 text-xs font-semibold text-slate-100">React copilot</p><p className="mt-1 text-[10px] text-mist">Chat · Forms · Approval UI</p></div><div className="flex justify-center text-cyan"><ArrowRight className="rotate-90 md:rotate-0" size={17}/></div><div className="border border-line bg-panel p-4 text-center"><Code2 className="mx-auto text-cyan" size={20}/><p className="mt-2 text-xs font-semibold text-slate-100">Scala backend</p><p className="mt-1 text-[10px] text-mist">Tool orchestration · SSE</p></div><div className="flex justify-center text-cyan"><ArrowRight className="rotate-90 md:rotate-0" size={17}/></div><div className="border border-line bg-panel p-4 text-center"><Cpu className="mx-auto text-cyan" size={20}/><p className="mt-2 text-xs font-semibold text-slate-100">Ollama model service</p><p className="mt-1 text-[10px] text-mist">Self-hosted LLM inference</p></div></div><div className="my-4 flex justify-center"><div className="h-6 border-l border-dashed border-slate-600"/></div><div className="grid gap-3 sm:grid-cols-2"><div className="border border-line bg-panel/70 p-4"><GitBranch size={17} className="text-cyan"/><p className="mt-2 text-xs font-semibold text-slate-100">SOAR tool layer</p><p className="mt-1 text-[10px] leading-5 text-mist">Playbook graph, node details, schemas, outputs, catalog search, add and edit operations.</p></div><div className="border border-line bg-panel/70 p-4"><Layers3 size={17} className="text-cyan"/><p className="mt-2 text-xs font-semibold text-slate-100">Tenant data</p><p className="mt-1 text-[10px] leading-5 text-mist">Conversation data persisted in each tenant's PostgreSQL schema.</p></div></div><p className="mt-4 text-[9px] leading-4 text-slate-500">The copilot backend was deployed in a separate Kubernetes namespace. The model service ran in a separate tenant and was reached through an internal URL.</p></div>;
+ const services = [
+  { icon: Cpu, title: "Ollama model service", detail: "Self-hosted model inference", flow: "Model request ↔ response" },
+  { icon: GitBranch, title: "SOAR platform tools", detail: "Playbook graph · node details · schemas · catalog · add / edit", flow: "Backend executes tool operations" },
+  { icon: Database, title: "Tenant PostgreSQL", detail: "Conversation and message persistence", flow: "Tenant-scoped data" },
+ ];
+ return <div className="border border-line bg-[#0d1118] p-5 sm:p-7">
+  <div className="mb-6 flex flex-wrap items-center justify-between gap-2"><Eyebrow>System architecture</Eyebrow><span className="font-mono text-[9px] text-mist">Simplified deployment + request flow</span></div>
+  <div className="grid gap-3 lg:grid-cols-[.9fr_auto_1.1fr_auto_1fr] lg:items-stretch">
+   <div className="flex flex-col justify-center border border-cyan/30 bg-cyan/5 p-4 text-center">
+    <MessageSquare className="mx-auto text-cyan" size={21}/>
+    <p className="mt-3 text-sm font-semibold text-slate-100">React copilot</p>
+    <p className="mt-1 text-[10px] leading-5 text-mist">Chat · Workflow editor · Dynamic forms · Approval UI</p>
+    <div className="mt-4 border-t border-cyan/20 pt-3 text-[9px] leading-4 text-cyan">POST chat request<br/>SSE response stream</div>
+   </div>
+   <div className="flex flex-col items-center justify-center gap-1 py-1 text-center text-[9px] text-mist lg:px-1">
+    <ArrowRight className="rotate-90 text-cyan lg:rotate-0" size={18}/>
+    <span>HTTP / SSE</span>
+   </div>
+   <div className="flex flex-col justify-center border border-line bg-panel p-4 text-center">
+    <Code2 className="mx-auto text-cyan" size={21}/>
+    <p className="mt-3 text-sm font-semibold text-slate-100">Scala copilot backend</p>
+    <p className="mt-1 text-[10px] leading-5 text-mist">Conversation orchestration · Tool execution · Approval handling · Stream management</p>
+    <span className="mt-4 border-t border-line pt-3 text-[9px] text-cyan">Orchestration boundary</span>
+   </div>
+   <div className="flex flex-col items-center justify-center gap-1 py-1 text-center text-[9px] text-mist lg:px-1">
+    <ArrowRight className="rotate-90 text-cyan lg:rotate-0" size={18}/>
+    <span>Internal service calls</span>
+   </div>
+   <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+    {services.map(({icon:Icon,title,detail,flow})=><div key={title} className="border border-line bg-panel/70 p-3">
+     <div className="flex items-center gap-2"><Icon size={16} className="shrink-0 text-cyan"/><p className="text-xs font-semibold text-slate-100">{title}</p></div>
+     <p className="mt-2 text-[10px] leading-4 text-mist">{detail}</p>
+     <p className="mt-2 border-t border-line pt-2 font-mono text-[9px] text-cyan">{flow}</p>
+    </div>)}
+   </div>
+  </div>
+  <div className="mt-5 flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+   <p className="text-[10px] leading-5 text-mist">The backend coordinates model calls and platform operations; the browser does not call the model service directly.</p>
+   <p className="shrink-0 font-mono text-[9px] text-slate-500">KUBERNETES · SEPARATE NAMESPACE</p>
+  </div>
+  <p className="mt-3 text-[9px] leading-4 text-slate-500">The copilot backend ran in a separate Kubernetes namespace. The Ollama model service ran in a separate tenant and was reached through an internal URL. Conversation data was persisted in each tenant's PostgreSQL schema.</p>
+ </div>;
 }
 
 
