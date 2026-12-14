@@ -204,7 +204,6 @@ ${SIDDHARTHA_CONTEXT}`,
 
     return res.status(200).json({ reply });
   } catch (error: unknown) {
-    console.log(error);
     console.error("OpenAI API Error:", error);
     const status =
       typeof error === "object" && error !== null && "status" in error
