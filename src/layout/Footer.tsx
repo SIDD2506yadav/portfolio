@@ -1,58 +1,46 @@
-import { Github, Linkedin, Mail } from "lucide-react";
-import { Link } from "react-router-dom";
-import { navItems } from "@/data/navigation";
-import { motion } from "framer-motion";
+import { Link } from "react-router";
+import { profile } from "@content/profile.js";
+import { navItems } from "./navigation";
 
-const MotionLink = motion(Link);
+const link =
+  "inline-flex min-h-11 items-center hover:underline underline-offset-4";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line px-5 py-8 sm:px-8">
-      <div className="mx-auto max-w-6xl space-y-5">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          {navItems.map((item) => (
-            <MotionLink
-              key={item}
-              to={`/#${item.toLowerCase()}`}
-              className="font-mono text-[10px] uppercase tracking-[0.13em] text-mist transition-colors hover:text-cyan"
-            >
-              {item}
-            </MotionLink>
+    <footer className="bg-canvas text-content">
+      <div className="page flex flex-col gap-x-8 gap-y-2 py-6 md:flex-row md:items-center md:justify-between">
+        <p className="text-muted">
+          © {new Date().getFullYear()} {profile.fullName}, {profile.location}
+        </p>
+        <ul className="flex flex-wrap gap-x-6">
+          {navItems.map(({ label, to }) => (
+            <li key={to}>
+              <Link to={to} className={link}>
+                {label}
+              </Link>
+            </li>
           ))}
-          <span className="hidden text-line sm:block">|</span>
-          <a
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.13em] text-mist transition-colors hover:text-cyan"
-            href="https://github.com/SIDD2506yadav"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-          >
-            <Github className="h-3.5 w-3.5" />
-            GitHub
-          </a>
-          <a
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.13em] text-mist transition-colors hover:text-cyan"
-            href="https://www.linkedin.com/in/sidyadav2506/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-          >
-            <Linkedin className="h-3.5 w-3.5" />
-            LinkedIn
-          </a>
-          <a
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.13em] text-mist transition-colors hover:text-cyan"
-            href="mailto:siddhartha.yadav.1042@gmail.com"
-            aria-label="Email"
-          >
-            <Mail className="h-3.5 w-3.5" />
-            Email
-          </a>
-        </div>
-        <div className="flex flex-col justify-between gap-2 border-t border-line/50 pt-4 font-mono text-[10px] uppercase tracking-[0.13em] text-mist sm:flex-row">
-          <span>© {new Date().getFullYear()} Siddhartha</span>
-          <span>Designed &amp; built for the web</span>
-        </div>
+          <li>
+            <a
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={link}
+            >
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={link}
+            >
+              LinkedIn
+            </a>
+          </li>
+        </ul>
       </div>
     </footer>
   );

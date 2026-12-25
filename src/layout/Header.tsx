@@ -1,139 +1,107 @@
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { motion } from "framer-motion";
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { navItems } from "@/data/navigation";
+import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+import { profile } from "@content/profile.js";
+import { buttonStyles } from "@/components/ui/button";
+import { mailto } from "@/lib/mailto";
+import { navItems } from "./navigation";
+import { ThemeToggle } from "./ThemeToggle";
 
-const MotionLink = motion(Link);
-
-const isAvailable = import.meta.env.VITE_AVAILABLE === "true";
-
-export function Header() {
+export function Header({ chat }: { chat: ReactNode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setIsMenuOpen(false);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
+
   return (
-    <>
-      <header className="sticky top-0 z-50 border-b border-line/70 bg-ink/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-          <div className="flex items-center gap-3">
-            <MotionLink
-              to="/#top"
-              className="font-display text-lg font-semibold tracking-[-0.06em] text-slate-50"
-              onClick={closeMenu}
+    <header className="sticky top-0 z-40 bg-canvas text-content">
+      <div className="page flex h-16 items-center justify-between gap-4">
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className="flex min-h-11 items-center text-xl font-semibold tracking-tight"
+        >
+          {profile.name}
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          {navItems.map(({ label, to }) => (
+            <Link
+              key={to}
+              to={to}
+              className="nav-item flex min-h-11 items-center font-medium"
             >
-              siddhartha<span className="text-cyan">.</span>
-            </MotionLink>
-            {isAvailable && (
-              <span className="hidden items-center gap-1.5 sm:inline-flex">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-emerald-400">
-                  Available
-                </span>
-              </span>
-            )}
-          </div>
-          <nav
-            className="hidden items-center gap-1 md:flex"
-            aria-label="Main navigation"
-          >
-            {navItems.map((item) => (
-              <MotionLink
-                key={item}
-                to={`/#${item.toLowerCase()}`}
-                className="nav-link"
-              >
-                {item}
-              </MotionLink>
-            ))}
-          </nav>
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          {chat}
+          <ThemeToggle />
           <a
-            className="hidden font-mono text-xs text-cyan hover:text-white sm:inline-flex"
-            href="mailto:siddhartha.yadav.1042@gmail.com"
+            href={mailto("Project enquiry")}
+            className={`${buttonStyles("accent", "md")} !hidden !min-h-11 sm:!inline-flex`}
           >
-            say hello <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
+            Email me
           </a>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            aria-label={
-              isMenuOpen ? "Close navigation menu" : "Open navigation menu"
-            }
+          <button
+            ref={menuButton}
+            type="button"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
             onClick={() => setIsMenuOpen((open) => !open)}
+            className="flex h-11 w-11 items-center justify-center rounded-control md:hidden"
           >
             {isMenuOpen ? (
-              <X className="h-5 w-5" />
+              <X aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" />
+              <Menu aria-hidden="true" />
             )}
-          </Button>
+          </button>
         </div>
-      </header>
-      <motion.button
-        aria-label="Close navigation menu"
-        aria-hidden={!isMenuOpen}
-        tabIndex={isMenuOpen ? 0 : -1}
-        className="fixed inset-0 z-[60] cursor-default bg-ink/75 backdrop-blur-[2px] md:hidden"
-        initial={false}
-        animate={{
-          opacity: isMenuOpen ? 1 : 0,
-          pointerEvents: isMenuOpen ? "auto" : "none",
-        }}
-        transition={{ duration: 0.2 }}
-        onClick={closeMenu}
-      />
-      <motion.nav
-        aria-label="Mobile navigation"
-        aria-hidden={!isMenuOpen}
-        className="fixed right-0 top-0 z-[70] flex h-[100dvh] min-h-[100svh] w-[min(82vw,360px)] flex-col border-l border-line bg-[#12151C] p-5 shadow-2xl shadow-black/50 md:hidden"
-        initial={false}
-        animate={{ x: isMenuOpen ? 0 : "100%" }}
-        transition={{ type: "spring", stiffness: 340, damping: 32 }}
-      >
-        <div className="flex items-center justify-between border-b border-line pb-5">
-          <span className="font-display text-lg font-semibold tracking-[-0.06em] text-slate-50">
-            menu<span className="text-cyan">.</span>
-          </span>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="Close navigation menu"
-            tabIndex={isMenuOpen ? 0 : -1}
-            onClick={closeMenu}
-          >
-            <X className="h-5 w-5" />
-          </Button>
-        </div>
-        <div className="mt-7 grid gap-1">
-          {navItems.map((item, index) => (
-            <MotionLink
-              key={item}
-              to={`/#${item.toLowerCase()}`}
-              onClick={closeMenu}
-              tabIndex={isMenuOpen ? 0 : -1}
-              className="group flex items-center justify-between rounded-sm border-b border-line/70 py-4 font-display text-2xl tracking-[-0.045em] text-slate-200 transition-colors hover:text-cyan"
-            >
-              <span>{item}</span>
-              <span className="font-mono text-[10px] text-mist transition-colors group-hover:text-cyan">
-                0{index + 1}
-              </span>
-            </MotionLink>
-          ))}
-        </div>
-        <a
-          className="mt-auto inline-flex items-center gap-2 font-mono text-xs text-cyan hover:text-white"
-          href="mailto:siddhartha.yadav.1042@gmail.com"
-          onClick={closeMenu}
-          tabIndex={isMenuOpen ? 0 : -1}
+      </div>
+
+      {isMenuOpen && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="menu-panel absolute inset-x-0 top-full border-b border-outline/40 bg-canvas shadow-xl px-5 pb-6 sm:px-8 md:hidden"
         >
-          say hello <ArrowUpRight className="h-3.5 w-3.5" />
-        </a>
-      </motion.nav>
-    </>
+          <ul className="divide-y divide-outline/25">
+            {navItems.map(({ label, to }) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  onClick={closeMenu}
+                  className="flex min-h-16 items-center text-2xl font-semibold tracking-tight"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={mailto("Project enquiry")}
+            onClick={closeMenu}
+            className={`${buttonStyles()} mt-4 w-full`}
+          >
+            Email me
+          </a>
+        </nav>
+      )}
+    </header>
   );
 }

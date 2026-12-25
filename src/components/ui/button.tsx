@@ -1,47 +1,41 @@
-import { Slot } from "@radix-ui/react-slot";
-import { cva, type VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes } from "react";
 
-import { cn } from "../../lib/utils";
+type Variant = "accent" | "solid" | "quiet" | "on-slab";
+type Size = "md" | "lg";
 
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:pointer-events-none disabled:opacity-50",
-  {
-    variants: {
-      variant: {
-        primary:
-          "bg-cyan px-5 py-3 text-ink hover:bg-white hover:shadow-[0_0_32px_rgba(34,211,238,0.36)]",
-        outline:
-          "border border-line bg-panel/60 px-5 py-3 text-slate-100 hover:border-cyan hover:text-cyan",
-        ghost: "px-3 py-2 text-mist hover:text-cyan",
-      },
-      size: {
-        default: "",
-        icon: "h-10 w-10 p-0",
-      },
-    },
-    defaultVariants: { variant: "primary", size: "default" },
-  },
-);
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-full text-center font-semibold transition duration-fast";
 
-export interface ButtonProps
-  extends
-    ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
-}
+const sizes: Record<Size, string> = {
+  md: "min-h-12 px-5",
+  lg: "min-h-14 px-7 text-lg",
+};
+
+const variants: Record<Variant, string> = {
+  accent: "bg-accent text-on-accent hover:bg-content hover:text-canvas",
+  solid: "bg-content text-canvas hover:opacity-80",
+  quiet: "bg-content/10 text-content hover:bg-content hover:text-canvas",
+  "on-slab": "bg-on-slab/15 text-on-slab hover:bg-on-slab hover:text-slab",
+};
+
+/** Button styling for links, which should stay real <a> elements. */
+export const buttonStyles = (variant: Variant = "accent", size: Size = "lg") =>
+  `${base} ${sizes[size]} ${variants[variant]}`;
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: Variant;
+};
 
 export function Button({
-  className,
   variant,
-  size,
-  asChild = false,
+  className = "",
+  type = "button",
   ...props
 }: ButtonProps) {
-  const Comp = asChild ? Slot : "button";
   return (
-    <Comp
-      className={cn(buttonVariants({ variant, size, className }))}
+    <button
+      type={type}
+      className={`${buttonStyles(variant, "md")} ${className}`}
       {...props}
     />
   );

@@ -1,0 +1,130 @@
+@import "./tokens.css";
+@import "./tones.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem; /* clears the sticky header */
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: rgb(var(--color-canvas));
+    color: rgb(var(--color-content));
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: rgb(var(--color-accent));
+    color: rgb(var(--color-on-accent));
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-accent-text));
+    outline-offset: 4px;
+  }
+  .bg-slab :focus-visible {
+    outline-color: rgb(var(--color-slab-accent));
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8;
+  }
+  .section-title {
+    @apply text-4xl font-semibold tracking-[-0.03em] md:text-6xl;
+  }
+  .nav-item {
+    background: linear-gradient(currentColor, currentColor) 0 70% / 0 2px
+      no-repeat;
+    transition: background-size var(--duration-base) var(--ease-out);
+  }
+  .nav-item:hover {
+    background-size: 100% 2px;
+  }
+  /* For labels whose real input is visually hidden. */
+  .focus-ring:has(:focus-visible) {
+    outline: 2px solid rgb(var(--color-accent-text));
+    outline-offset: 4px;
+  }
+  .menu-panel,
+  .chat-panel {
+    animation: panel-in 250ms var(--ease-out) backwards;
+  }
+  .chat-panel {
+    --panel-offset: 16px;
+  }
+
+  /* Grows with the text where supported, and scrolls elsewhere. */
+  .chat-input {
+    field-sizing: content;
+    min-height: 3rem;
+    max-height: 9rem;
+  }
+  .markdown {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .markdown > * + * {
+    margin-top: 0.75rem;
+  }
+  .markdown :is(h1, h2, h3, h4) {
+    font-weight: 600;
+  }
+  .markdown ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .markdown ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .markdown a {
+    color: rgb(var(--color-accent-text));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .markdown code {
+    font-family: var(--font-code);
+    font-size: 0.9em;
+  }
+  .markdown :is(pre, table) {
+    display: block;
+    overflow-x: auto;
+  }
+  .markdown :is(th, td) {
+    border: 1px solid rgb(var(--color-outline) / 0.35);
+    padding: 0.35rem 0.6rem;
+    text-align: left;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--panel-offset, -8px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
