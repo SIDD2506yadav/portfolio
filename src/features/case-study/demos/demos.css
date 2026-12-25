@@ -1,0 +1,57 @@
+.demo {
+  /* Highlights inside a demo use the project's colour. */
+  --color-accent: var(--project);
+  --color-on-accent: var(--on-project);
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  padding-bottom: 0;
+  border-radius: 28px;
+  background: rgb(var(--project));
+}
+.demo-card {
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgb(var(--color-surface));
+  box-shadow: 0 24px 50px -18px rgb(0 0 0 / 0.4);
+}
+.demo-note {
+  padding: 1rem 0.25rem 1.25rem;
+  color: rgb(var(--on-project-muted));
+}
+
+/* For canvases only: the dots make text on top harder to read. */
+.dot-grid {
+  background-image: radial-gradient(
+    rgb(var(--color-grid)) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+}
+
+.event-fill {
+  transform-origin: left;
+  animation: event-fill 500ms var(--ease-out) backwards;
+}
+
+@keyframes event-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* A trace line grows away from whoever sent the message. */
+.trace-line {
+  animation: trace-line 450ms var(--ease-out) backwards;
+}
+
+@keyframes trace-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.demo-range {
+  width: 100%;
+  height: 2.75rem;
+  accent-color: rgb(var(--color-accent));
+  cursor: pointer;
+}

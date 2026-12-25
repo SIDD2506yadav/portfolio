@@ -1,0 +1,56 @@
+/*
+ * Each project has a colour, used wherever that project appears.
+ * "tone-koflip" names the colour. Adding "tone" paints an element with it, and
+ * everything inside then uses matching text and buttons automatically.
+ */
+.tone-koflip {
+  --project: 233 130 92;
+  --on-project: 38 17 8;
+  --on-project-muted: 60 28 14;
+}
+.tone-copilot {
+  --project: 32 63 209;
+  --on-project: 255 255 255;
+  --on-project-muted: 220 227 255;
+}
+.tone-lumino {
+  --project: 150 217 174;
+  --on-project: 8 40 25;
+  --on-project-muted: 20 66 43;
+}
+.tone-workflow {
+  --project: 255 212 92;
+  --on-project: 45 33 0;
+  --on-project-muted: 80 60 0;
+}
+.tone-migration {
+  --project: 184 212 255;
+  --on-project: 10 30 66;
+  --on-project-muted: 30 55 100;
+}
+.tone-tenancy {
+  --project: 247 188 208;
+  --on-project: 62 12 32;
+  --on-project-muted: 95 28 54;
+}
+/* The orange used to invite people to get in touch. */
+.tone-contact {
+  --project: 255 79 0;
+  --on-project: 16 18 20;
+  --on-project-muted: 16 18 20;
+}
+
+.tone {
+  --color-canvas: var(--project);
+  --color-content: var(--on-project);
+  --color-muted: var(--on-project-muted);
+  --color-accent-text: var(--on-project);
+  --color-outline: var(--on-project);
+  background: rgb(var(--project));
+  color: rgb(var(--on-project));
+}
+
+/* A light wash of the project's colour, for text to sit on. */
+.tint {
+  background: rgb(var(--project) / 0.14);
+}

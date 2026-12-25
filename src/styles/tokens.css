@@ -1,0 +1,59 @@
+/*
+ * Theme tokens. Change the look of the site here, not in components.
+ * Colours are "R G B" channels so Tailwind can apply opacity: bg-accent/20.
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-canvas: 252 251 249;
+  --color-surface: 255 255 255;
+  --color-content: 16 18 20;
+  --color-muted: 92 90 88;
+  --color-outline: 140 140 136;
+  /* Accent marks what is active or clickable, never decoration. */
+  --color-accent: 255 79 0;
+  --color-on-accent: 16 18 20;
+  --color-accent-text: 173 50 0;
+  --color-grid: 181 186 194;
+  /* The dark panel inside some demos, the same in both themes. */
+  --color-slab: 16 18 20;
+  --color-on-slab: 255 255 255;
+  --color-slab-muted: 185 190 198;
+  --color-slab-accent: 255 138 82;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: 21 21 23;
+  --color-surface: 34 34 38;
+  --color-content: 242 243 245;
+  --color-muted: 172 172 178;
+  --color-outline: 122 122 130;
+  --color-accent: 255 106 38;
+  --color-on-accent: 16 18 20;
+  --color-accent-text: 255 138 82;
+  --color-grid: 66 70 77;
+  --color-slab: 11 12 13;
+  --color-on-slab: 255 255 255;
+  --color-slab-muted: 185 190 198;
+  --color-slab-accent: 255 138 82;
+}
+
+:root {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-code: "Geist Mono Variable", ui-monospace, monospace;
+  --radius-control: 12px;
+  --radius-panel: 20px;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 550ms;
+  --ease-out: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

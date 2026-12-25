@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "devCommand": "react-router dev --port $PORT",
+  "buildCommand": "npm run build",
+  "outputDirectory": "build/client",
+  "functions": {
+    "api/chat.ts": { "maxDuration": 45 }
+  },
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/work/devo-ai-copilot",
+      "destination": "/work/soar-copilot",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

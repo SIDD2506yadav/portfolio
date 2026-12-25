@@ -4,32 +4,40 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint src/",
-    "preview": "vite preview",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css,md}\""
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "lint": "eslint .",
+    "format": "prettier --write \"{src,content,server,api,e2e}/**/*.{ts,tsx,css}\"",
+    "typecheck": "react-router typegen && tsc",
+    "test": "vitest run",
+    "format:check": "prettier --check \"{src,content,server,api,e2e}/**/*.{ts,tsx,css}\"",
+    "eval:chat": "vercel env run -- vitest run --config vitest.eval.config.ts",
+    "test:e2e": "playwright test",
+    "share-image": "node scripts/share-image.mjs"
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.2.3",
-    "@vercel/node": "^5.10.0",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@react-router/node": "^7.18.8",
     "framer-motion": "^12.23.12",
+    "isbot": "^5.2.6",
     "lucide-react": "^0.468.0",
     "openai": "^7.4.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1",
-    "tailwind-merge": "^3.3.0",
-    "react-router-dom": "^6.30.2"
+    "react-router": "^7.18.8",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
+    "@react-router/dev": "^7.18.8",
     "@types/node": "^26.2.0",
     "@types/react": "^19.1.9",
     "@types/react-dom": "^19.1.7",
+    "@vercel/node": "^5.10.2",
     "@vitejs/plugin-react": "^5.0.0",
     "autoprefixer": "^10.4.21",
     "eslint": "^9.39.5",
@@ -42,6 +50,7 @@
     "tailwindcss": "^3.4.17",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.67.0",
-    "vite": "^7.1.2"
+    "vite": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

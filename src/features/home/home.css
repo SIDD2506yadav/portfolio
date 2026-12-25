@@ -1,0 +1,102 @@
+.hero-line {
+  display: block;
+  overflow: hidden;
+  /* Room for descenders, which the mask would otherwise cut off. */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hero-line > span {
+  display: inline-block;
+  animation: hero-rise 900ms var(--ease-out) backwards;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* The opening scene: three colours, with a product standing in front of each. */
+.stage {
+  position: relative;
+  height: clamp(330px, 48vw, 760px);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.stage-colours {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+}
+.stage-colours > div {
+  transform-origin: bottom;
+  animation: stage-grow 900ms var(--ease-out) backwards;
+}
+.stage-colours > :nth-child(2) {
+  animation-delay: 90ms;
+}
+.stage-colours > :nth-child(3) {
+  animation-delay: 180ms;
+}
+@keyframes stage-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.stage-item {
+  position: absolute;
+}
+.stage-item > div {
+  animation: stage-enter 1100ms var(--ease-out) 250ms backwards;
+}
+@keyframes stage-enter {
+  from {
+    transform: translateY(70%);
+  }
+}
+.stage-koflip {
+  z-index: 2;
+  top: 11%;
+  left: 23.5%;
+  width: 53%;
+}
+.stage-copilot {
+  z-index: 1;
+  top: 25%;
+  left: 3%;
+  width: 31%;
+  font-size: 1.02cqw;
+}
+.stage-store {
+  z-index: 3;
+  top: 19%;
+  right: 5.5%;
+  width: 20%;
+  font-size: 1.25cqw;
+}
+/* In CSS, so the pre-built page and the browser agree on the starting point. */
+@media (prefers-reduced-motion: reduce) {
+  .stage-item {
+    transform: none !important;
+  }
+}
+@media (max-width: 767px) {
+  .stage {
+    height: 98vw;
+  }
+  .stage-koflip {
+    top: 9%;
+    left: 6%;
+    width: 88%;
+  }
+  /* Its own section comes next, and there is no room for it here. */
+  .stage-copilot {
+    display: none;
+  }
+  .stage-store {
+    top: 38%;
+    right: 9%;
+    width: 43%;
+    font-size: 2.7cqw;
+  }
+}

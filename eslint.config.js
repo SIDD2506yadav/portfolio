@@ -5,6 +5,7 @@ import reactHooksPlugin from "eslint-plugin-react-hooks";
 import globals from "globals";
 
 export default tseslint.config(
+  { ignores: ["build/", "dist/", ".react-router/", ".vercel/"] },
   {
     // Apply this configuration to your TypeScript and TSX files
     files: ["**/*.{ts,tsx}"],
@@ -45,5 +46,22 @@ export default tseslint.config(
         version: "detect", // Automatically detect your installed React version
       },
     },
-  }
+  },
+  {
+    // Imports go one way: routes -> features -> components -> lib.
+    files: ["src/{features,layout,components,lib}/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/routes/*", "@/features/*"],
+              message: "Only routes may import features, and features never import each other.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 );
